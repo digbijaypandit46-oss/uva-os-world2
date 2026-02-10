@@ -53,8 +53,8 @@
 
 	/* to support multitasking, we need to save per-task elr and spsr. do that
 	by using x22/x23 as temporary regs */
-	mrs x22, ELR_ELx
-	mrs x23, SPSR_ELx
+	mrs x22, ELR_EL1
+	mrs x23, SPSR_EL1
 
 	stp	x30, x22, [sp, #16 * 15] 	
 	str	x23, [sp, #16 * 16]
@@ -68,9 +68,9 @@
 	/* A mirror of kernel_entry (above), to be called as the last thing of an
 	exception handler */
 	// first restore elr and spsr. do that via x22/x23 (cf above)
-ldr x23, [sp] /* STUDENT: TODO: replace this */
+	ldr x23, [sp, #16 * 16] 
 	// also restore x30
-ldp x30, x22, [sp] /* STUDENT: TODO: replace this */
+	ldp x30, x22, [sp, #16 * 15]
 
 	msr	elr_el1, x22			
 	msr	spsr_el1, x23
@@ -91,7 +91,7 @@ ldp x30, x22, [sp] /* STUDENT: TODO: replace this */
 	ldp	x24, x25, [sp, #16 * 12]
 	ldp	x26, x27, [sp, #16 * 13]
 	ldp	x28, x29, [sp, #16 * 14]
-	/* STUDENT: TODO: your code here */
+	add sp, sp, S_FRAME_SIZE
 	eret	// returns to the interrupted execution (e.g. still at EL1)
 	.endm
 

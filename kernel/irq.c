@@ -70,6 +70,7 @@ void enable_interrupt_controller(int coreid)
 */
 #if defined(PLAT_RPI3) || defined(PLAT_RPI3QEMU)
 void handle_irq(void) {
+    printf("handle irq\n");
     /* Interrupt controller can help us check the irq source: it has 
     `INT_SOURCE_0` register that holds interrupt status for interrupts 
     `0 - 31`. Using this register we can check whether the current 

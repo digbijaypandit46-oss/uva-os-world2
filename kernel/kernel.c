@@ -31,8 +31,9 @@ void kernel_main() {
 	fb_init(); 		// reserve fb memory other page allocations
 	sys_timer_init(); 		// kernel timer: delay, timekeeping...
 	enable_interrupt_controller(0/*coreid*/);
+	generic_timer_init();  //general timer
 	/* turn on cpu irq  */
-	/* STUDENT: TODO: your code here */
+	enable_irq(); //utils.s
 	
 	/* sched ticks alive. preemptive scheduler is on */
 	/* STUDENT: TODO: your code here */

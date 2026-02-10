@@ -100,7 +100,7 @@ static int task_on_cpu(struct task_struct *p) {
     caller must NOT hold sched_lock */
 // Q2: quest: "two cooperative printers"
 void schedule() {
-    printf("SCHEDULE\n");
+    //printf("SCHEDULE\n");
     V("cpu%d schedule", cpuid());
 
 	int next, max_cr;

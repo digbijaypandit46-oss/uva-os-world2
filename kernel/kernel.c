@@ -27,11 +27,11 @@ void kernel_main() {
 	printf("build time (kernel.c) %s %s\n", __DATE__, __TIME__); // simplicity 
 			
 	paging_init(); 
+	generic_timer_init();  //general timer
 	sched_init(); 	// must be before schedule() or timertick() 
 	fb_init(); 		// reserve fb memory other page allocations
 	sys_timer_init(); 		// kernel timer: delay, timekeeping...
 	enable_interrupt_controller(0/*coreid*/);
-	generic_timer_init();  //general timer
 	/* turn on cpu irq  */
 	enable_irq(); //utils.s
 	

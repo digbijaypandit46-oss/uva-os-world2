@@ -64,7 +64,6 @@ void generic_timer_init (void) {
 void handle_generic_timer_irq(void)  {
 	// scheduling at SCHED_TICK_HZ could be too frequent. can throttle like: 
 	// if (ticks % 10 == 0 || woken)
-	
 	/* 	Reset the timer before calling timer_tick() (which calls 
 	schedule()..), not after it. Otherwise, enable_irq() inside 
 	timer_tick() will trigger a new timer irq IMMEDIATELY (looks like hw 

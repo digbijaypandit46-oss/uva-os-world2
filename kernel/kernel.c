@@ -60,7 +60,7 @@ void init(int arg/*ignored*/) {
 
 	// Q2: quest: "two cooperative printers"
 	/* STUDENT: TODO: your code here */
-  test_kern_tasks_print();
+    test_kern_tasks_print();
 	// Q4: quest: "two donuts"
 	/* STUDENT: TODO: your code here */
 	// test_kern_task_mgmt();

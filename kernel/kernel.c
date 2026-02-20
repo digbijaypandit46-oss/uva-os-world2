@@ -60,11 +60,12 @@ void init(int arg/*ignored*/) {
 
 	// Q2: quest: "two cooperative printers"
 	/* STUDENT: TODO: your code here */
-    test_kern_tasks_print();
+  //test_kern_tasks_print();
 	// Q4: quest: "two donuts"
 	/* STUDENT: TODO: your code here */
-	// test_kern_task_mgmt();
-	// test_kern_reader_writer(); 
+  test_kern_tasks_donut(0); // change N_DONUTS in param.h to change the number of donuts
+	//test_kern_task_mgmt();
+	//test_kern_reader_writer(); 
 
 	while (1) {
 		wpid = wait(0 /* does not care about status */); 

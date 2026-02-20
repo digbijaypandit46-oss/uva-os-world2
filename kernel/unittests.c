@@ -309,7 +309,12 @@ void kern_task_donut(int idx) {
         get_el(), myproc()->pid, idx);
     // exp: diff proirities --> donuts will turn at diff rates
 	/* STUDENT: TODO: your code here */
-        
+        struct task_struct *p = myproc();
+        if (idx % 2 == 0)
+          p->priority = 20;
+        else
+          p->priority = 5;
+        p->credits  = p->priority;   
         while (1) {
           donut_pixel(idx);   // draw one frame in this region
           yield();            // allow context switch
